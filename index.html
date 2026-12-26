@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drgn_Lrd Tools · 3D printing forges and optimizers</title>
+<meta name="description" content="Free browser tools for 3D printing by Drgn_Lrd: forges that generate printable parts from your measurements, and optimizers that make the models you have print better. Nothing is uploaded.">
+<link rel="stylesheet" href="mesh-kit/site/theme.css">
+<link rel="stylesheet" href="home.css">
+<script>
+  // Remember a chosen theme on this page; otherwise follow the system.
+  try { var t = localStorage.getItem('drgn-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header>
+  <nav class="site-nav sn-bar" data-site-nav aria-label="Drgn_Lrd tools"></nav>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <h1>3D printing tools that run in your browser</h1>
+    <p>Forges build a printable part from your measurements. Optimizers open a model you already have and make it
+      print better. Every tool works on your own computer: nothing is uploaded, and there's nothing to install.</p>
+    <div class="steel-rule" aria-hidden="true"></div>
+  </section>
+
+  <section class="group" id="forges">
+    <h2>Forges</h2>
+    <p class="blurb">Generators. Tell them what you're mounting or making, and they build the part and save it ready for your slicer.</p>
+    <div class="cards">
+      <article class="card" id="bracketforge">
+        <h3>BracketForge <span class="kind">Forge</span></h3>
+        <p class="what">Wall brackets for network switches, routers and mini PCs. Pick a device or type in its size,
+          choose which face goes on the wall and which way the cables point, and it builds a bracket that leaves every
+          port, antenna and vent open.</p>
+        <ul>
+          <li>Presets with real port layouts, or your own measurements</li>
+          <li>Hidden screws, ears outside, or a full back plate, always 4 screws</li>
+          <li>Full wrap or snap-in holding, stacking several devices, VESA 75/100 plates</li>
+          <li>Wall parts can print whole or split to fit the bed, joined with dovetails</li>
+          <li>Saves a 3MF for Snapmaker Orca, OrcaSlicer, Bambu Studio and PrusaSlicer</li>
+        </ul>
+        <div class="actions">
+          <a class="mk-btn primary" href="BracketForge/">Open BracketForge</a>
+          <a class="mk-btn" href="https://github.com/Drgn-Lrd/BracketForge">Source</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="optimizers">
+    <h2>Optimizers</h2>
+    <p class="blurb">Fixers. Open an STL or 3MF you already have, and they find what will print badly or take hours to paint, and fix it.</p>
+    <div class="cards">
+      <article class="card" id="printoptimizer">
+        <h3>PrintOptimizer <span class="kind">Optimizer</span></h3>
+        <p class="what">Finds the parts of a model that will print badly, asks what each one is for, and reshapes it
+          to print better for that use. A 3MF keeps its paint, plates and slicer settings.</p>
+        <ul>
+          <li>Overhang heat map on your printer's bed, with the best side to print on</li>
+          <li>Sideways holes reshaped as teardrops, flat tops or diamonds, with lead-in chamfers</li>
+          <li>Support fins, bed pads, 45° build angles and a strength check</li>
+          <li>Fits and gaps for PLA, PETG, ASA-CF and TPU, tuned by a fit test print</li>
+          <li>Printed bolts, nuts, snap pins and rivets in place of store-bought hardware</li>
+        </ul>
+        <div class="actions">
+          <a class="mk-btn primary" href="PrintOptimizer/">Open PrintOptimizer</a>
+          <a class="mk-btn" href="https://github.com/Drgn-Lrd/PrintOptimizer">Source</a>
+        </div>
+      </article>
+
+      <article class="card" id="meshpainter">
+        <h3>MeshPainter <span class="kind">Optimizer</span></h3>
+        <p class="what">Multi-color painting for 3D print models. It finds repeating shapes, like every crystal on a
+          dragon's back, so one color pick can paint them all, then saves a painted 3MF your slicer opens as is.</p>
+        <ul>
+          <li>Opens STL and 3MF, paints per triangle</li>
+          <li>Paint one piece, repeat to all similar pieces, or spread colors at random</li>
+          <li>Labeled swatches, not just colors, for each filament slot</li>
+          <li>Exports a painted 3MF for Orca, Bambu Studio and PrusaSlicer, checked by reading it back</li>
+        </ul>
+        <div class="actions">
+          <a class="mk-btn primary" href="MeshPainter/">Open MeshPainter</a>
+          <a class="mk-btn" href="https://github.com/Drgn-Lrd/MeshPainter">Source</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="shared" id="shared-code">
+    <h2>How the tools share code</h2>
+    <p>Reading and writing STL and 3MF, paint, holes, fits and the look of every page live once, in
+      <a href="mesh-kit/">mesh-kit</a>. Each tool loads a numbered mesh-kit release it was tested with, so improving
+      one tool can't quietly break another. The menu at the top comes from the same place, so a new tool shows up on
+      every page at once.</p>
+  </section>
+</main>
+
+<footer>
+  Made by Drgn_Lrd. Each tool is free and open source on <a href="https://github.com/Drgn-Lrd">GitHub</a>, under its own license.
+</footer>
+
+<script src="mesh-kit/site/nav.js" defer></script>
+<script>
+  // Theme button, added after the menu is built.
+  (function () {
+    function addBtn() {
+      var nav = document.querySelector('[data-site-nav]');
+      if (!nav || nav.querySelector('.theme-btn')) return;
+      var b = document.createElement('button');
+      b.className = 'mk-btn theme-btn';
+      var label = function () { var t = document.documentElement.dataset.theme; b.textContent = 'Theme: ' + (t || 'system'); };
+      b.onclick = function () {
+        var order = [undefined, 'dark', 'light'], cur = document.documentElement.dataset.theme;
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        if (next) document.documentElement.dataset.theme = next; else delete document.documentElement.dataset.theme;
+        try { next ? localStorage.setItem('drgn-theme', next) : localStorage.removeItem('drgn-theme'); } catch (e) {}
+        label();
+      };
+      label();
+      nav.appendChild(b);
+    }
+    new MutationObserver(addBtn).observe(document.querySelector('[data-site-nav]'), { childList: true });
+  })();
+</script>
+</body>
+</html>

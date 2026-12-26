@@ -1,0 +1,31 @@
+/* Home page layout. Colors come from mesh-kit/site/theme.css, shared with every tool. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.page { width: min(1080px, 100% - 2.5rem); margin: 0 auto; flex: 1; }
+.site-nav.sn-bar { justify-content: space-between; }
+.theme-btn { margin-left: auto; font-size: .8rem; padding: .3em .7em; }
+
+.hero { padding: 2.75rem 0 1.5rem; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; letter-spacing: .01em; }
+.hero p { max-width: 46rem; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.hero .steel-rule { height: 4px; width: 7rem; border-radius: 2px; margin: 1.25rem 0 0; background: linear-gradient(90deg, var(--steel-to), var(--steel-from), var(--accent)); }
+
+.group { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+.group > h2 { margin: 0; font-size: 1.45rem; }
+.group > .blurb { margin: .25rem 0 1rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem 1.2rem; box-shadow: var(--shadow); display: flex; flex-direction: column; scroll-margin-top: 1rem; }
+.card h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: .55rem; }
+.card .kind { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: .1em .55em; }
+.card .what { margin: .5rem 0 .25rem; }
+.card ul { margin: .4rem 0 0; padding-left: 1.15rem; color: var(--muted); font-size: .92rem; }
+.card ul li + li { margin-top: .2rem; }
+.card .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: auto; padding-top: 1rem; }
+.card .actions a { text-decoration: none; }
+.card .note { font-size: .82rem; color: var(--muted); margin: .6rem 0 0; }
+
+.shared { margin-top: 2.25rem; background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.shared h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.shared p { margin: .35rem 0; }
+
+footer { margin-top: 3rem; padding: 1.25rem; text-align: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); background: var(--header); }
